@@ -1,4 +1,5 @@
 ---
+import ChoiceMenu from '../../components/ChoiceMenu.astro';
 import CommercialDirectory from '../../components/CommercialDirectory.astro';
 import Experiments from '../../components/Experiments.astro';
 import GoodLooks from '../../components/GoodLooks.astro';
@@ -13,10 +14,10 @@ import { categories, projects } from '../../data/projects';
     <p class="page-lead" data-index-intro>商业项目与个人创作。</p>
   </div>
   <section class="shell work-index" aria-label="项目列表">
-    <div class="filters" aria-label="按类别筛选作品" hidden>
+    <ChoiceMenu class="filters" label="按类别筛选作品" hidden>
       <button type="button" data-filter="all" aria-pressed="true">全部</button>
       {Object.entries(categories).map(([key, label]) => <button type="button" data-filter={key} aria-pressed="false">{label}</button>)}
-    </div>
+    </ChoiceMenu>
     <CommercialDirectory />
     <div class="catalog-grid">
       {projects.filter(project => project.category !== 'commercial').map(project => <WorkCard project={project} />)}

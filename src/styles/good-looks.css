@@ -33,14 +33,6 @@ body[data-work-category="goodlooks"] .filters {
   border-top: 1px solid #ffffff30;
   padding-block: .6rem 0;
 }
-body[data-work-category="goodlooks"] .filters button {
-  background: #1010159e;
-  border-color: #ffffff48;
-}
-body[data-work-category="goodlooks"] .filters [aria-pressed="true"] {
-  border-color: #ffe0cb;
-  color: #ffe0cb;
-}
 body[data-work-category="goodlooks"] .lookbook { background: var(--paper); }
 body[data-work-category="goodlooks"] .lookbook-archive {
   width: min(100% - 2 * var(--edge), 1400px);
@@ -191,24 +183,7 @@ body[data-work-category="goodlooks"] .lookbook-masthead--wall {
   font: 740 clamp(1.85rem, 3.8vw, 3.6rem)/1.08 var(--sans);
 }
 .lookbook-archive-heading p, .lookbook-caption .fine-label { color: var(--look-muted); }
-.lookbook-filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .5rem;
-  margin-block: 1.1rem 1.5rem;
-}
-.lookbook-filters button {
-  border: 1px solid var(--look-border);
-  background: transparent;
-  padding: .46rem .75rem;
-  min-height: 2.55rem;
-  font-size: .88rem;
-}
-.lookbook-filters button[aria-pressed="true"] {
-  background: var(--look-ink);
-  border-color: var(--look-ink);
-  color: #201929;
-}
+.lookbook-filters { margin-block: 1.1rem 1.5rem; }
 .lookbook-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));

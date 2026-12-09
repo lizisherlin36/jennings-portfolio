@@ -1,6 +1,7 @@
 ---
 import { goodLooksUrl, route } from '../data/projects';
 import { galleryCategories, goodLooksAlbums, goodLooksFeatured } from '../data/good-looks';
+import ChoiceMenu from './ChoiceMenu.astro';
 import '../styles/good-looks.css';
 
 const { preview = false } = Astro.props;
@@ -71,10 +72,10 @@ const posterColumns = [
         <h3 id="lookbook-archive-title">图集索引</h3>
         <p role="status" data-look-count>{albums.length} 组图集 · {imageCount} 张作品</p>
       </div>
-      <div class="lookbook-filters" aria-label="筛选图集">
+      <ChoiceMenu class="lookbook-filters" label="筛选图集" dark>
         <button type="button" data-look-filter="all" aria-pressed="true">全部</button>
         {Object.entries(galleryCategories).map(([id, label]) => <button type="button" data-look-filter={id} aria-pressed="false">{label}</button>)}
-      </div>
+      </ChoiceMenu>
       <div class="lookbook-grid">
         {albums.map(album => {
           const cover = album.images[0];

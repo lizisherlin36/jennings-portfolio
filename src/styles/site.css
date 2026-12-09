@@ -111,10 +111,7 @@ img, video { display: block; width: 100%; height: auto; }
 .page-top h1, .about-hero h1 { margin: .25rem 0 1rem -.056em; font-size: clamp(4.2rem, 10vw, 9.1rem); line-height: .95; letter-spacing: -.085em; }
 .page-lead { font-size: clamp(1.15rem, 2vw, 1.55rem); line-height: 1.5; font-weight: 650; }
 .work-index { padding-bottom: clamp(4rem, 7vw, 7rem); }
-.filters { display: flex; flex-wrap: wrap; gap: .46rem; border-top: 1px solid var(--line); padding: 1rem 0 1.2rem; }
-.filters button { padding: .48rem .92rem; min-height: 2.65rem; border: 1px solid var(--line); background: transparent; font-size: .9rem; font-weight: 650; }
-.filters button:hover { border-color: var(--ink); }
-.filters [aria-pressed="true"] { background: var(--acid); border-color: var(--ink); }
+.filters { border-top: 1px solid var(--line); padding: 1rem 0 1.2rem; }
 .empty-state { padding: 2.25rem 1rem; background: #e0ede8; color: var(--muted); }
 .catalog-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem clamp(1rem, 2.2vw, 2rem); }
 .case-top { padding-block: 1.7rem clamp(2rem, 5.4vw, 5.5rem); }

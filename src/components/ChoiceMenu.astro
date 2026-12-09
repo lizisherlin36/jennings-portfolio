@@ -1,0 +1,74 @@
+---
+import '../styles/choice-menu.css';
+
+interface Props {
+  label: string;
+  class?: string;
+  dark?: boolean;
+  hidden?: boolean;
+}
+
+const { label, class: className, dark = false, hidden = false } = Astro.props;
+---
+<div class:list={['choice-menu', className, { 'choice-menu--dark': dark }]} role="group" aria-label={label} hidden={hidden}>
+  <span class="choice-menu-marker" aria-hidden="true"></span>
+  <slot />
+</div>
+
+<script>
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const canHover = matchMedia('(any-hover: hover) and (any-pointer: fine)');
+
+  for (const menu of document.querySelectorAll<HTMLElement>('.choice-menu')) {
+    const marker = menu.querySelector<HTMLElement>('.choice-menu-marker')!;
+    const buttons = [...menu.querySelectorAll<HTMLButtonElement>(':scope > button')];
+    let last: { button: HTMLButtonElement; x: number; y: number; width: number; height: number } | undefined;
+
+    function positionMarker(animate: boolean) {
+      const button = buttons.find(item => item.getAttribute('aria-pressed') === 'true');
+      if (!button || !button.offsetWidth) return;
+
+      const { offsetLeft: x, offsetTop: y, offsetWidth: width, offsetHeight: height } = button;
+      if (last?.button === button && last.x === x && last.y === y && last.width === width && last.height === height) return;
+
+      const move = animate && last && last.button !== button && !reducedMotion.matches;
+      const start = move ? marker.getBoundingClientRect() : undefined;
+      const sameRow = last?.button.offsetTop === y;
+      const destination = `translate(${x}px, ${y}px)`;
+
+      marker.getAnimations().forEach(animation => animation.cancel());
+      marker.style.transform = destination;
+      marker.style.width = `${width}px`;
+      marker.style.height = `${height}px`;
+      menu.classList.add('has-choice-marker');
+      last = { button, x, y, width, height };
+
+      if (!start) return;
+      const end = marker.getBoundingClientRect();
+      marker.animate(sameRow ? [
+        { transform: `translate(${x + start.left - end.left}px, ${y}px)`, width: `${start.width}px` },
+        { transform: destination, width: `${width}px` },
+      ] : [
+        { transform: `${destination} scale(.97)`, opacity: .35 },
+        { transform: destination, opacity: 1 },
+      ], { duration: sameRow ? 340 : 220, easing: 'cubic-bezier(.23, 1, .32, 1)' });
+    }
+
+    menu.addEventListener('pointermove', event => {
+      if (!canHover.matches || reducedMotion.matches || event.pointerType === 'touch') return;
+      const button = (event.target as Element).closest('button');
+      if (!button || button.parentElement !== menu) return;
+      const rect = button.getBoundingClientRect();
+      button.style.setProperty('--choice-spot-x', `${event.clientX - rect.left}px`);
+      button.style.setProperty('--choice-spot-y', `${event.clientY - rect.top}px`);
+    }, { passive: true });
+
+    const resize = new ResizeObserver(() => positionMarker(false));
+    resize.observe(menu);
+    for (const button of buttons) resize.observe(button);
+    const selection = new MutationObserver(() => positionMarker(true));
+    selection.observe(menu, { subtree: true, attributeFilter: ['aria-pressed'] });
+    reducedMotion.addEventListener('change', () => marker.getAnimations().forEach(animation => animation.cancel()));
+    positionMarker(false);
+  }
+</script>

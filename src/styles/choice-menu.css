@@ -1,0 +1,115 @@
+@property --choice-spot-x {
+  syntax: "<length-percentage>";
+  inherits: true;
+  initial-value: 50%;
+}
+@property --choice-spot-y {
+  syntax: "<length-percentage>";
+  inherits: true;
+  initial-value: 50%;
+}
+
+.choice-menu {
+  --choice-radius: .5rem;
+  --choice-ink: #153632;
+  --choice-surface: #ffffff55;
+  --choice-border: #294f453b;
+  --choice-hover: #537e7199;
+  --choice-glow: #8ddcc296;
+  --choice-focus: #316e61;
+  --choice-selected-ink: #123a30;
+  --choice-selected-border: #86b7a8;
+  --choice-selected-fill: linear-gradient(168deg, #eaf8f1, #cde7db);
+  --choice-selected-shadow: inset 0 1px 0 #ffffffa0, 0 2px 5px #1c4d3614;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+.choice-menu--dark, body[data-work-category="goodlooks"] .choice-menu {
+  --choice-ink: #f7f0f5;
+  --choice-surface: #141118a8;
+  --choice-border: #f5e7f143;
+  --choice-hover: #eebda18c;
+  --choice-glow: #fbb18e60;
+  --choice-focus: #ffc29f;
+  --choice-selected-ink: #ffe8d9;
+  --choice-selected-border: #ae806d;
+  --choice-selected-fill: linear-gradient(168deg, #533a35, #302327);
+  --choice-selected-shadow: inset 0 1px 0 #ffd9ba28, 0 2px 5px #05030744;
+}
+
+.choice-menu > button {
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 2.75rem;
+  padding: .48rem clamp(.76rem, 1.15vw, 1rem);
+  border: 1px solid var(--choice-border);
+  border-radius: var(--choice-radius);
+  background: var(--choice-surface);
+  color: var(--choice-ink);
+  font-size: .875rem;
+  font-weight: 600;
+  letter-spacing: .01em;
+  white-space: nowrap;
+  touch-action: manipulation;
+  transition: border-color .18s ease, color .18s ease, transform .24s cubic-bezier(.23, 1, .32, 1),
+    --choice-spot-x .085s ease-out, --choice-spot-y .085s ease-out;
+}
+
+.choice-menu > button::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(ellipse 4.5rem 2.75rem at var(--choice-spot-x, 50%) var(--choice-spot-y, 50%), var(--choice-glow), transparent 100%);
+  opacity: 0;
+  transition: opacity .2s ease;
+}
+
+@media (any-hover: hover) and (any-pointer: fine) {
+  .choice-menu > button:hover { border-color: var(--choice-hover); }
+  .choice-menu > button:hover::before { opacity: 1; }
+}
+
+.choice-menu > button:focus-visible { outline: 2px solid var(--choice-focus); outline-offset: 3px; }
+.choice-menu > button:active { transform: scale(.965); transition-duration: .095s; }
+.choice-menu > button[aria-pressed="true"], .choice-menu-marker {
+  background: var(--choice-selected-fill);
+  border-color: var(--choice-selected-border);
+  box-shadow: var(--choice-selected-shadow);
+}
+.choice-menu > button[aria-pressed="true"] { color: var(--choice-selected-ink); }
+.choice-menu-marker {
+  position: absolute;
+  inset: 0 auto auto 0;
+  border-style: solid;
+  border-width: 1px;
+  border-radius: var(--choice-radius);
+  visibility: hidden;
+  pointer-events: none;
+}
+.choice-menu.has-choice-marker .choice-menu-marker { visibility: visible; }
+.choice-menu.has-choice-marker > button[aria-pressed="true"] {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+@media (max-width: 550px) {
+  .choice-menu {
+    display: grid;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1fr) minmax(0, 1.35fr);
+  }
+  .choice-menu > button { padding-inline: .45rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .choice-menu > button:active { transform: none; }
+}
