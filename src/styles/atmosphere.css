@@ -4,6 +4,8 @@ body[data-theme^="cinema"] {
   background-image:radial-gradient(ellipse 70vw 64rem at 93% 12rem,rgb(var(--glow)/.52),transparent 82%),radial-gradient(ellipse 70vw 65rem at 0 50%,#292031a8,transparent),repeating-linear-gradient(112deg,transparent 0 3px,#c3d9d904 3px 4px);
 }
 body[data-theme="cinema-annual"] { --glow:108 74 53; }
+body[data-theme="cinema-hk2"] { --glow:62 77 124; }
+body[data-theme="cinema-auto8"] { --glow:53 84 68; }
 body[data-theme^="cinema"] :is(.case-header,.site-footer,.site-header) {background:transparent;color:var(--ink);}
 body[data-theme^="cinema"] :is(.film-caption,.work-tag,.film-synopsis,.footer-inner>span) {color:var(--muted);}
 body[data-theme^="cinema"] .work-card-link:hover .work-action {color:#102726;}

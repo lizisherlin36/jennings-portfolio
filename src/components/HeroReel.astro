@@ -4,11 +4,12 @@ import '../styles/hero-reel.css';
 
 const { mode } = Astro.props as { mode: 'home' | 'lab' };
 const home = mode === 'home';
-const geography = { key: 'mariana', title: '马里亚纳海沟', slug: 'geography-motion', clip: '地理', palette: 'ocean', position: '53% 50%' };
+const hongKong = { key: 'hk2', title: '香港·车与城 · 买车只是第一道门', slug: 'hong-kong-cars-and-city', clip: '香港', palette: 'harbour', position: '60% 50%' };
+const geography = { key: 'panama', title: '巴拿马运河 · 海洋电梯', slug: 'geography-motion', clip: '地理', palette: 'ocean', position: '53% 50%' };
 const annual = { key: 'annual', title: '美团餐饮系统年度视频', slug: 'meituan-brand-films', clip: '品牌', palette: 'amber', position: '63% 50%' };
-const cars = { key: 'auto1', title: '中国车企出海', slug: 'china-auto-global', clip: '汽车', palette: 'jade', position: '60% 50%' };
-const technology = { key: 'fsd1', title: 'FSD V15 解析', slug: 'technology-motion', clip: '科技', palette: 'violet', position: '60% 50%' };
-const slides = home ? [annual, geography, cars, technology] : [geography, cars, technology];
+const cars = { key: 'auto8', title: '中国车企出海 · 比亚迪在德国', slug: 'china-auto-global', clip: '汽车', palette: 'jade', position: '54% 50%' };
+const technology = { key: 'fsd2', title: 'FSD V15 解析 · 第二集', slug: 'technology-motion', clip: '科技', palette: 'violet', position: '56% 50%' };
+const slides = home ? [hongKong, cars, annual, geography, technology] : [hongKong, cars, geography, technology];
 const projectLink = (slide: typeof geography) => route(`work/${slide.slug}/`);
 const mediaLink = (slide: typeof geography, extension: string) => route(`media/reels/${slide.key}-hero.${extension}`);
 ---
@@ -29,7 +30,7 @@ const mediaLink = (slide: typeof geography, extension: string) => route(`media/r
     <div class="hero-reel-copy">
       <p class="fine-label">{home ? 'Jennings Li · 个人作品集' : '独立创作 · 动态影像'}</p>
       {home ? <h1 id="reel-title" lang="en">Stories in<br /><em>Motion.</em></h1> : <h1 id="reel-title"><span lang="en">AI</span> <em>影像<span aria-hidden="true">.</span></em></h1>}
-      <p class="reel-subtitle">{home ? '商业影像 · 品牌视觉 · AI 创作' : '用动态影像讲述地理、汽车与科技。'}</p>
+      <p class="reel-subtitle">{home ? '商业影像 · 品牌视觉 · AI 创作' : '以三维地图与动态图解，讲述城市、汽车、地理与科技。'}</p>
       <a class="reel-button" href={home ? '#portfolio' : '#ai-work'}>{home ? '浏览作品集' : '查看 AI 影像'}</a>
     </div>
     <div class="reel-control" aria-label="视频轮播">

@@ -80,8 +80,6 @@ button:hover > .round-play { background: #a9ebd5; color: #13282e; }
   letter-spacing: -.05em;
 }
 .home-motion { padding-block: clamp(2.5rem, 5vw, 5rem) clamp(3rem, 8vw, 7rem); border-top: 1px solid var(--line); }
-.home-motion .work-cover { background: #131e23; }
-.home-motion .work-cover img { object-fit: contain; }
 .home-section-title { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 1rem 2rem; margin-bottom: clamp(1.4rem, 3vw, 3rem); }
 .home-section-title h2 { margin-top: .35rem; }
 .home-section-title h2:lang(en) { letter-spacing: var(--english-title-spacing); }

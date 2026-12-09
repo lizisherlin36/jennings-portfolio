@@ -1,14 +1,16 @@
 ---
 import { projects, route } from '../data/projects';
 import Artwork from './Artwork.astro';
-const { project } = Astro.props as { project: (typeof projects)[number] };
+type Project = (typeof projects)[number];
+const { project, sizes, showEpisodeCount = false } = Astro.props as { project: Project; sizes?: string; showEpisodeCount?: boolean };
+const episodeCount = project.episodes?.length ?? project.series?.reduce((total, group) => total + group.episodes.length, 0);
 ---
 <article class="work-card" data-category={project.category}>
   <a class="work-card-link" href={route(`work/${project.slug}/`)}>
-    <div class="work-cover"><Artwork art={project.cover} alt={project.coverAlt} /></div>
+    <div class="work-cover"><Artwork art={project.cover} alt={project.coverAlt} sizes={sizes} /></div>
     <div class="work-card-body">
       <div class="work-card-copy">
-        <p class="eyebrow work-tag">{project.context} <span>/</span> {project.format}</p>
+        <p class="eyebrow work-tag">{showEpisodeCount && episodeCount ? `${episodeCount} 期` : project.context} <span>/</span> {project.format}</p>
         <h3>{project.title}</h3>
         <p class="work-summary">{project.summary}</p>
       </div>

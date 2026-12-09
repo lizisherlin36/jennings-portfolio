@@ -1,0 +1,117 @@
+---
+import WorkCard from './WorkCard.astro';
+import { categories, projects, route } from '../data/projects';
+
+const { id, home = false } = Astro.props as { id: string; home?: boolean };
+const work = projects.filter(project => project.category === 'motion');
+const title = home ? categories.motion : '独立创作系列';
+const trackId = `${id}-track`;
+---
+<section class:list={['shell', 'motion-rail', home ? 'home-motion' : 'section-space']} id={id} aria-labelledby={`${id}-title`}>
+  <div class="motion-rail-heading">
+    <div>
+      {home && <p class="film-kicker">独立创作</p>}
+      <h2 id={`${id}-title`}>{title}</h2>
+    </div>
+    <div class="motion-rail-actions">
+      {home && <a class="text-link" href={route('ai-lab/')}>浏览 AI 影像</a>}
+      <div class="motion-rail-controls" hidden>
+        <button type="button" data-rail-previous aria-controls={trackId} aria-label="向左浏览系列" aria-disabled="true"><span aria-hidden="true">←</span></button>
+        <button type="button" data-rail-next aria-controls={trackId} aria-label="向右浏览系列"><span aria-hidden="true">→</span></button>
+      </div>
+    </div>
+  </div>
+  <div class="motion-rail-track" id={trackId} tabindex="0" role="region" aria-label="AI 影像系列目录">
+    {work.map(project => <WorkCard project={project} sizes="(min-width: 1540px) 445px, (min-width: 960px) 30vw, (min-width: 620px) 45vw, 81vw" showEpisodeCount />)}
+  </div>
+</section>
+
+<style>
+  .motion-rail { scroll-margin-top: 1rem; }
+  .motion-rail-heading, .motion-rail-actions, .motion-rail-controls { display: flex; align-items: center; }
+  .motion-rail-heading {
+    justify-content: space-between;
+    align-items: end;
+    flex-wrap: wrap;
+    gap: .85rem 1.5rem;
+    margin-bottom: clamp(1.35rem, 3vw, 2.6rem);
+  }
+  .motion-rail-heading h2 {
+    font-size: clamp(2.25rem, 5vw, 5.2rem);
+    letter-spacing: -.045em;
+    line-height: 1.08;
+  }
+  .motion-rail-heading .film-kicker { margin-bottom: .45rem; }
+  .motion-rail-actions { flex-wrap: wrap; gap: .8rem 1.25rem; }
+  .motion-rail-actions .text-link { font-size: .9rem; }
+  .motion-rail-controls { gap: .45rem; }
+  .motion-rail-controls button {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    aspect-ratio: 1;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: transparent;
+    font-size: 1.25rem;
+    transition: color .18s ease, background-color .18s ease, border-color .18s ease;
+  }
+  .motion-rail-controls button:hover:not([aria-disabled="true"]) { color: #122421; background: var(--acid); border-color: var(--acid); }
+  .motion-rail-controls button[aria-disabled="true"] { opacity: .45; cursor: default; }
+  .motion-rail-track {
+    --rail-gap: clamp(1rem, 2.2vw, 2rem);
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - 2 * var(--rail-gap)) / 3);
+    gap: var(--rail-gap);
+    overflow-x: auto;
+    padding-block: .3rem .75rem;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line) transparent;
+  }
+  .motion-rail-track > :global(.work-card) { scroll-snap-align: start; }
+  .motion-rail-track :global(.work-cover) { background: #131e23; }
+  .motion-rail-track :global(.work-cover img) { object-fit: contain; transform: none; }
+  .motion-rail-track :global(.work-card-link:focus-visible) { outline-offset: -2px; }
+  @media (max-width: 959px) {
+    .motion-rail-track { grid-auto-columns: calc((100% - var(--rail-gap)) / 2); }
+  }
+  @media (max-width: 619px) {
+    .motion-rail-track { grid-auto-columns: 86%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .motion-rail-controls button { transition: none; }
+  }
+</style>
+
+<script>
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  for (const rail of document.querySelectorAll<HTMLElement>('.motion-rail')) {
+    const track = rail.querySelector<HTMLElement>('.motion-rail-track')!;
+    const controls = rail.querySelector<HTMLElement>('.motion-rail-controls')!;
+    const previous = controls.querySelector<HTMLButtonElement>('[data-rail-previous]')!;
+    const next = controls.querySelector<HTMLButtonElement>('[data-rail-next]')!;
+
+    function updateControls() {
+      const end = track.scrollWidth - track.clientWidth;
+      controls.hidden = end <= 2;
+      previous.setAttribute('aria-disabled', String(track.scrollLeft <= 2));
+      next.setAttribute('aria-disabled', String(track.scrollLeft >= end - 2));
+    }
+
+    function move(direction: number) {
+      const [first, second] = track.children;
+      if (!first || !second) return;
+      const step = second.getBoundingClientRect().left - first.getBoundingClientRect().left;
+      track.scrollBy({ left: direction * step, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+    }
+
+    previous.addEventListener('click', () => { if (previous.getAttribute('aria-disabled') !== 'true') move(-1); });
+    next.addEventListener('click', () => { if (next.getAttribute('aria-disabled') !== 'true') move(1); });
+    track.addEventListener('scroll', updateControls, { passive: true });
+    new ResizeObserver(updateControls).observe(track);
+    updateControls();
+  }
+</script>

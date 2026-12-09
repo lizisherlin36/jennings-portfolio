@@ -4,8 +4,8 @@ import Artwork from '../components/Artwork.astro';
 import Experiments from '../components/Experiments.astro';
 import GoodLooks from '../components/GoodLooks.astro';
 import HeroReel from '../components/HeroReel.astro';
-import WorkCard from '../components/WorkCard.astro';
-import { artwork, categories, projectBySlug, projects, route } from '../data/projects';
+import MotionRail from '../components/MotionRail.astro';
+import { artwork, projectBySlug, route } from '../data/projects';
 import '../styles/screening.css';
 
 const films = [
@@ -13,14 +13,13 @@ const films = [
   { key:'panda', slug:'meituan-customer-cases', title:'餐饮客户案例', type:'客户案例', en:'Customer stories' },
   { key:'annual', slug:'meituan-brand-films', title:'品牌影像', type:'年度作品', en:'Brand films' },
 ] as const;
-const motionWork = projects.filter(project => project.category === 'motion');
 ---
-<Site theme="cinema-home" overlayHeader image={route('media/reels/annual-hero.webp')}>
+<Site theme="cinema-home" overlayHeader image={route('media/reels/hk2-hero.webp')}>
   <HeroReel mode="home" />
   <section class="shell portfolio-intro" id="portfolio" aria-labelledby="portfolio-title">
     <div class="portfolio-lead">
       <h2 id="portfolio-title" lang="en">Personal <em>Portfolio.</em></h2>
-      <p>从餐饮品牌的真实故事，到科技与地理的动态叙事。</p>
+      <p>从餐饮品牌的真实故事，到城市、汽车、地理与科技的动态叙事。</p>
     </div>
     <nav class="portfolio-jumps" aria-label="作品分类">
       <a href="#screenings">商业作品 <span lang="en">Commercial</span></a>
@@ -52,10 +51,7 @@ const motionWork = projects.filter(project => project.category === 'motion');
       </article>
     </div>
   </section>
-  <section class="shell home-motion" id="motion">
-    <div class="home-section-title"><div><p class="film-kicker">独立创作</p><h2>{categories.motion}</h2></div><a class="text-link" href={route('ai-lab/')}>浏览 {categories.motion}</a></div>
-    <div class="catalog-grid">{motionWork.map(project => <WorkCard project={project} />)}</div>
-  </section>
+  <MotionRail id="motion" home />
   <section class="studio" id="experiments"><div class="shell studio-inner">
     <div class="home-section-title"><div><p class="film-kicker">动效与三维交互</p><h2>创意技术</h2></div><a class="text-link" href={route('experiments/')}>查看实验目录</a></div>
     <Experiments />
