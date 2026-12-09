@@ -381,64 +381,59 @@
     "small": "covers/auto6-small.webp",
     "width": 1440,
     "height": 810,
-    "video": "auto6.mp4",
+    "video": "auto6-preview.mp4",
     "videoWidth": 1280,
     "videoHeight": 720,
     "seconds": 32,
     "excerpt": true,
-    "smallWidth": 640,
-    "silent": true
+    "smallWidth": 640
   },
   "auto7": {
     "file": "covers/auto7.webp",
     "small": "covers/auto7-small.webp",
     "width": 1440,
     "height": 810,
-    "video": "auto7.mp4",
+    "video": "auto7-preview.mp4",
     "videoWidth": 1280,
     "videoHeight": 720,
     "seconds": 32,
     "excerpt": true,
-    "smallWidth": 640,
-    "silent": true
+    "smallWidth": 640
   },
   "auto8": {
     "file": "covers/auto8.webp",
     "small": "covers/auto8-small.webp",
     "width": 1440,
     "height": 810,
-    "video": "auto8.mp4",
+    "video": "auto8-preview.mp4",
     "videoWidth": 1280,
     "videoHeight": 720,
     "seconds": 32,
     "excerpt": true,
-    "smallWidth": 640,
-    "silent": true
+    "smallWidth": 640
   },
   "hk1": {
     "file": "covers/hk1.webp",
     "small": "covers/hk1-small.webp",
     "width": 1440,
     "height": 810,
-    "video": "hk1.mp4",
+    "video": "hk1-preview.mp4",
     "videoWidth": 1280,
     "videoHeight": 720,
     "seconds": 32,
     "excerpt": true,
-    "smallWidth": 640,
-    "silent": true
+    "smallWidth": 640
   },
   "hk2": {
     "file": "covers/hk2.webp",
     "small": "covers/hk2-small.webp",
     "width": 1440,
     "height": 810,
-    "video": "hk2.mp4",
+    "video": "hk2-preview.mp4",
     "videoWidth": 1280,
     "videoHeight": 720,
     "seconds": 32,
     "excerpt": true,
-    "smallWidth": 640,
-    "silent": true
+    "smallWidth": 640
   }
 }

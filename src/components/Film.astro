@@ -19,7 +19,7 @@ const length = (seconds: number) => `${Math.floor(seconds / 60)}:${String(second
     </div>
     <div class="film-caption">
       <div>
-        <p class="eyebrow">{episode.label && `${episode.label} / `}{'silent' in film && film.silent ? '静音预览' : film.excerpt ? '作品节选' : '完整版'} <span>·</span> {length(film.seconds)}</p>
+        <p class="eyebrow">{episode.label && `${episode.label} / `}{film.excerpt ? '作品节选' : '完整版'} <span>·</span> {length(film.seconds)}</p>
         <h3>{episode.title}</h3>
         {episode.synopsis && <p class="film-synopsis">{episode.synopsis}</p>}
       </div>
