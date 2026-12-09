@@ -11,7 +11,7 @@ interface Props {
 const { label, class: className, dark = false, hidden = false } = Astro.props;
 ---
 <div class:list={['choice-menu', className, { 'choice-menu--dark': dark }]} role="group" aria-label={label} hidden={hidden}>
-  <span class="choice-menu-marker" aria-hidden="true"></span>
+  <span class="choice-menu-marker" aria-hidden="true"><span class="choice-menu-shine"></span></span>
   <slot />
 </div>
 
@@ -21,6 +21,7 @@ const { label, class: className, dark = false, hidden = false } = Astro.props;
 
   for (const menu of document.querySelectorAll<HTMLElement>('.choice-menu')) {
     const marker = menu.querySelector<HTMLElement>('.choice-menu-marker')!;
+    const shine = marker.querySelector<HTMLElement>('.choice-menu-shine')!;
     const buttons = [...menu.querySelectorAll<HTMLButtonElement>(':scope > button')];
     let last: { button: HTMLButtonElement; x: number; y: number; width: number; height: number } | undefined;
 
@@ -36,7 +37,7 @@ const { label, class: className, dark = false, hidden = false } = Astro.props;
       const sameRow = last?.button.offsetTop === y;
       const destination = `translate(${x}px, ${y}px)`;
 
-      marker.getAnimations().forEach(animation => animation.cancel());
+      marker.getAnimations({ subtree: true }).forEach(animation => animation.cancel());
       marker.style.transform = destination;
       marker.style.width = `${width}px`;
       marker.style.height = `${height}px`;
@@ -51,7 +52,12 @@ const { label, class: className, dark = false, hidden = false } = Astro.props;
       ] : [
         { transform: `${destination} scale(.97)`, opacity: .35 },
         { transform: destination, opacity: 1 },
-      ], { duration: sameRow ? 340 : 220, easing: 'cubic-bezier(.23, 1, .32, 1)' });
+      ], { duration: sameRow ? 380 : 230, easing: 'cubic-bezier(.22, 1, .32, 1)' });
+      shine.animate([
+        { transform: 'translateX(-105%)', opacity: 0 },
+        { offset: .32, opacity: .85 },
+        { transform: 'translateX(200%)', opacity: 0 },
+      ], { duration: 470, easing: 'cubic-bezier(.3, .65, .32, 1)' });
     }
 
     menu.addEventListener('pointermove', event => {
@@ -68,7 +74,7 @@ const { label, class: className, dark = false, hidden = false } = Astro.props;
     for (const button of buttons) resize.observe(button);
     const selection = new MutationObserver(() => positionMarker(true));
     selection.observe(menu, { subtree: true, attributeFilter: ['aria-pressed'] });
-    reducedMotion.addEventListener('change', () => marker.getAnimations().forEach(animation => animation.cancel()));
+    reducedMotion.addEventListener('change', () => marker.getAnimations({ subtree: true }).forEach(animation => animation.cancel()));
     positionMarker(false);
   }
 </script>

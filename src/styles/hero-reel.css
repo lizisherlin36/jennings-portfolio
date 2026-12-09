@@ -40,13 +40,13 @@ body[data-theme="cinema-lab"] {
   transition: --reel-glow .7s ease;
 }
 .site-header.is-overlay {
+  --nav-current-ink: var(--reel-accent);
   position: absolute;
   z-index: 5;
   inset: 0 0 auto;
   border: 0;
   color: #f4f7f8;
 }
-.is-overlay nav [aria-current="page"] { text-decoration-color: var(--reel-accent); }
 
 .hero-reel {
   position: relative;
@@ -104,16 +104,18 @@ body[data-theme="cinema-lab"] {
   display: inline-flex;
   align-items: center;
   min-height: 2.85rem;
-  padding: .66rem 1.35rem;
+  padding: .66rem 1.45rem;
   margin-top: 1.6rem;
-  border-radius: .25rem;
+  border-radius: var(--control-radius);
   background: var(--reel-accent);
   color: #152329;
   font-size: .92rem;
   font-weight: 650;
-  transition: background-color .7s ease;
+  letter-spacing: var(--control-tracking);
+  transition: background-color .35s ease, transform .24s cubic-bezier(.22, 1, .32, 1);
 }
 .reel-button:hover { background: #fff; }
+.reel-button:active { transform: scale(.965); }
 .reel-control {
   min-width: 15rem;
   max-width: 25rem;
@@ -135,7 +137,16 @@ body[data-theme="cinema-lab"] {
   font-weight: 400;
   white-space: nowrap;
 }
-.reel-picker button[aria-pressed="true"] { color: var(--reel-accent); box-shadow: inset 0 -2px currentColor; }
+.reel-picker button {
+  border-radius: var(--control-radius);
+  transition: background-color .3s ease, box-shadow .3s ease, color .3s ease;
+}
+.reel-picker button:hover { background: #edf5ff1a; }
+.reel-picker button[aria-pressed="true"] {
+  color: var(--reel-accent);
+  background: color-mix(in srgb, var(--reel-accent) 13%, #1015226b);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--reel-accent) 56%, transparent);
+}
 .reel-toggle { width: 2.5rem; text-align: center; border: 1px solid #ecf5f67a; border-radius: 50%; }
 .hero-reel :focus-visible, .is-overlay :focus-visible { outline-color: var(--reel-accent); }
 @media (max-width: 760px) {
@@ -150,4 +161,5 @@ body[data-theme="cinema-lab"] {
 }
 @media (prefers-reduced-motion: reduce) {
   body[data-theme="cinema-lab"], .hero-reel, .reel-layer, .hero-reel-copy h1, .hero-reel-copy h1 em, .reel-button { transition: none; }
+  .reel-button:active { transform: none; }
 }

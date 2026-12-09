@@ -16,6 +16,7 @@ body[data-work-category="goodlooks"] .page-top {
   clip-path: inset(50%);
 }
 body[data-work-category="goodlooks"] .site-header {
+  --nav-current-ink: var(--acid);
   position: absolute;
   z-index: 5;
   inset: 0 0 auto;
@@ -127,8 +128,10 @@ body[data-work-category="goodlooks"] .lookbook-masthead--wall {
   background: #10101599;
   color: var(--look-ink);
   font-size: .85rem;
+  letter-spacing: var(--control-tracking);
+  transition: border-color .2s ease, background-color .2s ease, transform .24s cubic-bezier(.22, 1, .32, 1);
 }
-.lookbook-pause:hover { border-color: var(--look-accent); }
+.lookbook-pause:hover { border-color: var(--look-accent); background: #271c20b8; }
 .lookbook-intro h2 {
   font: 800 clamp(3.5rem, 7.6vw, 7.9rem)/.86 var(--display);
   letter-spacing: var(--english-title-spacing);
@@ -149,10 +152,16 @@ body[data-work-category="goodlooks"] .lookbook-masthead--wall {
   min-height: 2.8rem;
   background: var(--look-accent);
   color: #271b24;
-  padding-inline: .95rem;
+  padding-inline: 1.2rem;
   font-weight: 650;
+  letter-spacing: var(--control-tracking);
+  transition: background-color .2s ease, transform .24s cubic-bezier(.22, 1, .32, 1);
 }
 .lookbook-primary:hover { background: #ffe0cb; }
+.lookbook-primary, .lookbook-pause, .lookbook-preview-toggle, .lookbook-toolbar button, .lookbook-stage button {
+  border-radius: var(--control-radius);
+}
+.lookbook-primary:active, .lookbook-pause:active { transform: scale(.965); }
 .lookbook-triptych {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -353,6 +362,7 @@ body:has(.lookbook-viewer[open]) { overflow: hidden; }
 }
 @media (prefers-reduced-motion: reduce) {
   .lookbook-roll { animation: none; }
+  .lookbook-primary:active, .lookbook-pause:active { transform: none; }
 }
 @media (max-width: 670px) {
   .lookbook-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }

@@ -16,7 +16,7 @@ import { categories, projects } from '../../data/projects';
   <section class="shell work-index" aria-label="项目列表">
     <ChoiceMenu class="filters" label="按类别筛选作品" hidden>
       <button type="button" data-filter="all" aria-pressed="true">全部</button>
-      {Object.entries(categories).map(([key, label]) => <button type="button" data-filter={key} aria-pressed="false">{label}</button>)}
+      {Object.entries(categories).map(([key, label]) => <button type="button" data-filter={key} lang={key === 'goodlooks' ? 'en' : undefined} aria-pressed="false">{label}</button>)}
     </ChoiceMenu>
     <CommercialDirectory />
     <div class="catalog-grid">
